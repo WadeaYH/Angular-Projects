@@ -1,0 +1,15 @@
+<h2>1. Signals</h2>
+
+<h3>Counter: {{counter()}}</h3>
+<button (click)="decrease()">-</button>
+<button (click)="increase()">+</button>
+<button (click)="resetCounter()">Reset</button>
+<button (click)="showCounter()">Show in alert</button>
+
+<h3>Name: {{userName()}}</h3>
+<button (click)="changeName()">Change Name</button>
+
+<h3>{{isLoggedIn() ? "Logged In" : "Logged Out"}}</h3>
+<button (click)="toggleLogin()">Login / Logout</button>
+
+<hr>

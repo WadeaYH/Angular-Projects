@@ -8,4 +8,22 @@
   border: 1px solid #ccc;
   padding: 1rem;
   text-align: center;
+  width: 180px;
+}
+
+.discount-card {
+  background-color: #fff3cd;
+}
+
+.available-card {
+  border-color: green;
+}
+
+.unavailable-card {
+  background-color: #eeeeee;
+  border-color: gray;
+}
+
+.premium-card {
+  border: 3px solid gold;
 }

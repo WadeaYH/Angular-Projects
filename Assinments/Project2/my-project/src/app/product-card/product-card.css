@@ -1,0 +1,31 @@
+
+.card{
+    background-color: white;
+    width: auto;
+    height: auto;
+    display: flex;
+    gap: 150px;
+}
+#cardBox img{
+    width: 200px;
+    height: 150px;
+}
+
+#cardBox{
+    border-style: solid;
+    border-color: black;
+    border-radius: 10px;
+    border-width: 3px;
+}
+
+#inCheck{
+    width: 65px;
+    background-color: green;
+    color: white;
+}
+
+#outCheck{
+    width: 90px;
+    background-color: red;
+    color: white;
+}

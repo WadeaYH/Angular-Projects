@@ -1,0 +1,15 @@
+<p
+[ngClass]="isSuccess() ? 'success' : 'error'"
+>directive-sub works!</p>
+
+
+<button (click)="changeStatus()">Change color</button><br><br>
+
+
+<input [(ngModel)]="increaseNumber" type="number" id="full-name" name="full_name" placeholder="Increase & Decrease Value"><br>
+
+<button (click)="increaseTextSize()">Increase Text</button>
+
+<button (click)="decreaseTextSize()">Decrease Text</button>
+
+<h1 [ngStyle]="{ 'font-size.px': textSize() }">Text Example</h1>

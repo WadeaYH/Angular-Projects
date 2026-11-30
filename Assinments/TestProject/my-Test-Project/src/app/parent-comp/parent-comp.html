@@ -1,0 +1,19 @@
+<h2>2. Parent and Child</h2>
+
+<div class="parent">
+  <h3>Parent Component</h3>
+  <p>Username: {{username()}}</p>
+  <p>Total Likes: {{likes()}}</p>
+  <p>{{message}}</p>
+
+  <!-- [username] and [likes] send data DOWN to the child (@Input) -->
+  <!-- (likeClicked) and (nameChanged) listen to events coming UP from the child (@Output) -->
+  <app-child-comp
+    [username]="username()"
+    [likes]="likes()"
+
+    
+    (likeClicked)="addLikes($event)"
+    (nameChanged)="changeName($event)">
+  </app-child-comp>
+</div>

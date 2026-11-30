@@ -6,8 +6,8 @@ main{
     color: white;
 }
 
-body, main, header{
-    background-color: black;
+body{
+    background-color: gray;
 }
 
 #ans{

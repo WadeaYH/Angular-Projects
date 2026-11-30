@@ -12,6 +12,10 @@ import { FooterComponent } from './footer-component/footer-component';
 import { TestComp } from './test-comp/test-comp';
 import { BetaComp } from './beta-comp/beta-comp';
 import { ShoppingCartComponent } from './shopping-cart-component/shopping-cart-component';
+import { DirectiveSub } from './directive-sub/directive-sub';
+import { FormsModule } from '@angular/forms';
+import { ProductNavBar } from './product-nav-bar/product-nav-bar';
+import { ProductCard } from './product-card/product-card';
 
 @NgModule({
   declarations: [
@@ -24,8 +28,11 @@ import { ShoppingCartComponent } from './shopping-cart-component/shopping-cart-c
     TestComp,
     BetaComp,
     ShoppingCartComponent,
+    DirectiveSub,
+    ProductNavBar,
+    ProductCard,
   ],
-  imports: [BrowserModule, AppRoutingModule, CoffeeCard, Products],
+  imports: [BrowserModule, AppRoutingModule, CoffeeCard, Products, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],
   bootstrap: [App],
 })

@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 
 export interface Product{
+  id: number;
   name: string;
-  description: string;
   price: number;
-  image: string;
+  category: string;
   isAvailable: boolean;
+  discount: number;
+  image: string;
 }
 
 @Component({
@@ -17,15 +19,18 @@ export interface Product{
 export class ProductListComponent {
 
   products: Product[] = [
-    {name: "Laptop", description: "High-performance laptop", price: 750, image: "https://placehold.co/150x150?text=Laptop", isAvailable: true},
-    {name: "Smartphone", description: "Latest smartphone", price: 450, image: "https://placehold.co/150x150?text=Smartphone", isAvailable: true},
-    {name: "Headphones", description: "Wireless headphones", price: 80, image: "https://placehold.co/150x150?text=Headphones", isAvailable: true},
-    {name: "Smart Watch", description: "Smart fitness watch", price: 120, image: "https://placehold.co/150x150?text=Smart+Watch", isAvailable: true},
-    {name: "Keyboard", description: "Mechanical keyboard", price: 45, image: "https://placehold.co/150x150?text=Keyboard", isAvailable: false},
+    {id: 1, name: "Laptop", price: 850, category: "Electronics", isAvailable: true, discount: 15, image: "https://placehold.co/150x150?text=Laptop"},
+    {id: 2, name: "Smartphone", price: 450, category: "Electronics", isAvailable: true, discount: 0, image: "https://placehold.co/150x150?text=Smartphone"},
+    {id: 3, name: "Headphones", price: 120, category: "Accessories", isAvailable: false, discount: 10, image: "https://placehold.co/150x150?text=Headphones"},
+    {id: 4, name: "Smart Watch", price: 180, category: "Accessories", isAvailable: true, discount: 20, image: "https://placehold.co/150x150?text=Smart+Watch"},
+    {id: 5, name: "Tablet", price: 300, category: "Electronics", isAvailable: false, discount: 5, image: "https://placehold.co/150x150?text=Tablet"},
+    {id: 6, name: "Keyboard", price: 65, category: "Accessories", isAvailable: true, discount: 0, image: "https://placehold.co/150x150?text=Keyboard"},
+    {id: 7, name: "Gaming Mouse", price: 45, category: "Accessories", isAvailable: true, discount: 10, image: "https://placehold.co/150x150?text=Gaming+Mouse"},
+    {id: 8, name: "Monitor", price: 220, category: "Electronics", isAvailable: false, discount: 0, image: "https://placehold.co/150x150?text=Monitor"},
   ];
 
-  buyNow(productName: string){
-    alert("You bought: " + productName);
-  }
+  orderStatus: string = "Pending";
+
+  selectedCategory: string = "All Products";
 
 }
