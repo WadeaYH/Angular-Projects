@@ -1,0 +1,32 @@
+.details {
+  background-color: white;
+  color: black;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  width: 260px;
+  margin-bottom: 1rem;
+}
+
+.available {
+  color: green;
+}
+
+.unavailable {
+  color: gray;
+}
+
+.discount {
+  color: red;
+  font-weight: bold;
+}
+
+.notfound {
+  color: red;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+}

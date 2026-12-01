@@ -1,0 +1,12 @@
+.notfound {
+  text-align: center;
+  padding: 2rem;
+  background-color: #fde8e8;
+  color: black;
+  border-radius: 8px;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+}

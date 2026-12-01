@@ -16,6 +16,11 @@ import { DirectiveSub } from './directive-sub/directive-sub';
 import { FormsModule } from '@angular/forms';
 import { ProductNavBar } from './product-nav-bar/product-nav-bar';
 import { ProductCard } from './product-card/product-card';
+import { HomeComponent } from './home-component/home-component';
+import { ProductsPageComponent } from './products-page-component/products-page-component';
+import { CategoriesComponent } from './categories-component/categories-component';
+import { ProductDetailsPageComponent } from './product-details-page-component/product-details-page-component';
+import { NotFoundComponent } from './not-found-component/not-found-component';
 
 @NgModule({
   declarations: [
@@ -31,6 +36,11 @@ import { ProductCard } from './product-card/product-card';
     DirectiveSub,
     ProductNavBar,
     ProductCard,
+    HomeComponent,
+    ProductsPageComponent,
+    CategoriesComponent,
+    ProductDetailsPageComponent,
+    NotFoundComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, CoffeeCard, Products, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],

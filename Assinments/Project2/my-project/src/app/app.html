@@ -1,4 +1,18 @@
-<!-- <h1>ELECTROSHOP</h1>
+<nav class="navbar">
+  <span class="brand">⚡ ElectroShop</span>
+  <a routerLink="/" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="active">Home</a>
+  <a routerLink="/products" routerLinkActive="active">Products</a>
+  <a routerLink="/categories" routerLinkActive="active">Categories</a>
+</nav>
+
+<main class="page">
+  <router-outlet></router-outlet>
+</main>
+
+<!--
+Previous page (Day 3 lab) kept here:
+
+<h1>ELECTROSHOP</h1>
 
 <button (click)="showLaptop()">Show Laptop</button>
 <button (click)="showHeadphones()">Show Wireless Headphones</button>
@@ -15,10 +29,9 @@
   [productName]="cartName()"
   [productPrice]="cartPrice()"
   [quantity]="cartQuantity()">
-</app-shopping-cart-component> -->
+</app-shopping-cart-component>
 
-
-
-<!-- <app-directive-sub></app-directive-sub> -->
+<app-directive-sub></app-directive-sub>
 
 <app-product-list-component></app-product-list-component>
+-->

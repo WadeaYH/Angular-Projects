@@ -1,0 +1,32 @@
+.hero {
+  text-align: center;
+  padding: 2rem;
+  background-color: #e8f0fe;
+  border-radius: 8px;
+  color: black;
+}
+
+.logo {
+  font-size: 3rem;
+}
+
+.slogan {
+  font-weight: bold;
+  color: #1a73e8;
+}
+
+.links button {
+  margin: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+}
+
+.offers {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  text-align: center;
+  background-color: #fff3cd;
+  border: 2px dashed orange;
+  border-radius: 8px;
+  color: black;
+}
