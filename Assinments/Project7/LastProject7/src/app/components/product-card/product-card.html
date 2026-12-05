@@ -1,0 +1,30 @@
+<article class="product-card" [ngClass]="{
+  'available-card': product.isAvailable,
+  'unavailable-card': !product.isAvailable,
+  'offer-card': product.discount > 0
+}">
+  <div class="product-image">
+    <img [src]="product.image" [alt]="product.name" width="220" height="160" loading="lazy">
+    @if (product.discount > 0) {
+      <span class="discount-badge" [ngClass]="{ 'big-discount': product.discount >= 0.20 }">
+        Special offer · {{ product.discount | percent }} off
+      </span>
+    }
+  </div>
+  <div class="card-body">
+    <p class="eyebrow">{{ product.category | titlecase }}</p>
+    <h3>{{ product.name | uppercase }}</h3>
+    <p class="description">{{ product.description | slice:0:85 }}{{ product.description.length > 85 ? '…' : '' }}</p>
+    <p class="price">{{ productService.getFinalPrice(product) | currency:'JOD':'code':'1.2-2' }}</p>
+    @if (product.discount > 0) {
+      <p class="muted"><s>{{ product.price | currency:'JOD':'code':'1.2-2' }}</s></p>
+    }
+    <p class="muted">Discount: {{ product.discount | percent }} · Save JOD {{ product.price * product.discount | number:'1.2-2' }}</p>
+    @if (product.isAvailable) {
+      <p class="stock in-stock">● Available</p>
+    } @else {
+      <p class="stock out-of-stock">● Out of Stock</p>
+    }
+    <a class="button secondary" [routerLink]="['/products', product.id]">View Details <span aria-hidden="true">→</span></a>
+  </div>
+</article>

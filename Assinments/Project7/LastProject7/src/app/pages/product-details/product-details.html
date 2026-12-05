@@ -1,0 +1,26 @@
+<a class="back-link" routerLink="/products">← Back to Products</a>
+@if (product(); as item) {
+  <section class="details">
+    <div class="detail-image"><img [src]="item.image" [alt]="item.name" width="440" height="320"></div>
+    <div>
+      <p class="eyebrow">{{ item.category | titlecase }} · Product #{{ item.id }}</p>
+      <h1>{{ item.name | titlecase }}</h1>
+      <p class="detail-description">{{ item.description | slice:0:300 }}{{ item.description.length > 300 ? '…' : '' }}</p>
+      @if (item.isAvailable) {
+        <p class="stock in-stock">● Available</p>
+      } @else {
+        <p class="stock out-of-stock">● Out of Stock</p>
+      }
+      <dl class="price-breakdown">
+        <div><dt>Original Price</dt><dd>{{ item.price | currency:'JOD':'code':'1.2-2' }}</dd></div>
+        <div><dt>Discount</dt><dd>{{ item.discount | percent }}</dd></div>
+        <div><dt>You Save</dt><dd>JOD {{ item.price * item.discount | number:'1.2-2' }}</dd></div>
+        <div class="final-price"><dt>Final Price</dt><dd>{{ productService.getFinalPrice(item) | currency:'JOD':'code':'1.2-2' }}</dd></div>
+      </dl>
+      <p class="muted">Final price = original price × (1 − discount).</p>
+      <a class="button" routerLink="/products">Back to Products</a>
+    </div>
+  </section>
+} @else {
+  <section class="empty-state"><p class="eyebrow">PRODUCT NOT FOUND</p><h1>We couldn't find that product.</h1><p>The product ID may be invalid. Explore our catalog instead.</p><a class="button" routerLink="/products">Back to Products</a></section>
+}

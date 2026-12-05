@@ -1,0 +1,6 @@
+<section class="page-heading"><p class="eyebrow">FIND YOUR NEXT FAVORITE</p><h1>Our Products</h1><p>Explore all {{ products.length }} products. Clear prices, honest discounts, and something for everyone.</p></section>
+<div class="product-grid">
+  @for (product of products; track product.id) {
+    <app-product-card [product]="product" />
+  }
+</div>

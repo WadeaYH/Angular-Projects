@@ -1,0 +1,28 @@
+<section class="page-heading"><p class="eyebrow">SHOP YOUR WAY</p><h1>Explore by Category</h1><p>Choose a category to find exactly what you need.</p></section>
+<div class="category-list" aria-label="Product categories">
+  @for (category of categories; track category) {
+    <button type="button" class="category-button" [ngClass]="{ 'selected': selectedCategory === category }" [attr.aria-pressed]="selectedCategory === category" (click)="selectCategory(category)">
+      {{ category | titlecase }} <span>({{ getCategoryCount(category) }})</span>
+    </button>
+  }
+</div>
+<section class="category-message" aria-live="polite">
+  <h2>{{ selectedCategory | titlecase }}</h2>
+  @switch (selectedCategory) {
+    @case ('laptops') { <p>Find the right laptop for work, study, and play.</p> }
+    @case ('smartphones') { <p>Explore our latest smartphones and stay connected.</p> }
+    @case ('gaming') { <p>Discover gaming products.</p> }
+    @case ('accessories') { <p>Find accessories for your devices.</p> }
+    @case ('home appliances') { <p>Explore home appliances.</p> }
+    @default { <p>Explore our latest electronic devices.</p> }
+  }
+</section>
+@if (products.length === 0) {
+  <div class="empty-state"><h2>No products yet</h2><p>No products are available in this category.</p></div>
+} @else {
+  <div class="product-grid">
+    @for (product of products; track product.id) {
+      <app-product-card [product]="product" />
+    }
+  </div>
+}

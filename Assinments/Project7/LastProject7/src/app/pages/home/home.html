@@ -1,0 +1,20 @@
+<section class="hero">
+  <p class="eyebrow">YOUR NEXT UPGRADE STARTS HERE</p>
+  <h1>{{ heading | titlecase }}</h1>
+  <p>Discover electronics for work, play, and everyday life. Explore our products and find your next favorite at a great price.</p>
+  <a class="button" routerLink="/products">Explore Products →</a>
+  <a class="text-link" routerLink="/special-offers">See Special Offers</a>
+</section>
+<section class="stats" aria-label="Shopping statistics">
+  <div><strong>{{ products.length }}</strong><span>Total products</span></div>
+  <div><strong>{{ availableCount }}</strong><span>Available products</span></div>
+  <div><strong>{{ discountedCount }}</strong><span>Discounted products</span></div>
+</section>
+<section>
+  <div class="section-heading"><div><p class="eyebrow">HANDPICKED FOR YOU</p><h2>Featured Products</h2></div><a routerLink="/products">View all products →</a></div>
+  <div class="product-grid">
+    @for (product of products | slice:0:4; track product.id) {
+      <app-product-card [product]="product" />
+    }
+  </div>
+</section>

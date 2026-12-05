@@ -1,0 +1,11 @@
+<section class="hero offers-hero"><p class="eyebrow">GREAT TECH. BETTER PRICES.</p><h1>Special Offers</h1><p>Discover our first six discounted products, with final prices calculated for you.</p></section>
+@if (offers.length === 0) {
+  <div class="empty-state"><h2>No offers right now</h2><p>Check back soon for new discounts.</p><a class="button" routerLink="/products">Explore Products</a></div>
+} @else {
+  <p class="results-count">Showing {{ (offers | slice:0:6).length }} of {{ offers.length }} discounted products</p>
+  <div class="product-grid">
+    @for (product of offers | slice:0:6; track product.id) {
+      <app-product-card [product]="product" />
+    }
+  </div>
+}
