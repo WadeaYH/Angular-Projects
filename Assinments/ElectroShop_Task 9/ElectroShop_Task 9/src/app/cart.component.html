@@ -20,7 +20,7 @@
                 <button type="button" (click)="cart.increase(item)"
                   [disabled]="cart.submitting || (item.product.stock !== undefined && item.quantity >= item.product.stock)"
                   [attr.aria-label]="'Increase quantity of ' + item.product.title">+</button>
-                <button type="button" (click)="cart.remove(item)" [disabled]="cart.submitting"
+                <button class="danger" type="button" (click)="cart.remove(item)" [disabled]="cart.submitting"
                   [attr.aria-label]="'Remove ' + item.product.title">Remove</button>
               </div>
             </td>

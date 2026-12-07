@@ -32,12 +32,12 @@
             <td>
               <div class="actions">
                 <a class="button" [routerLink]="['/product-management', product.id, 'edit']">Edit Product</a>
-                <button type="button" (click)="selectForDelete(product)" [disabled]="deleting()">Delete Product</button>
+                <button class="danger" type="button" (click)="selectForDelete(product)" [disabled]="deleting()">Delete Product</button>
               </div>
               @if (selectedProduct?.id === product.id) {
                 <p>Delete {{ product.title }}?</p>
                 <div class="actions">
-                  <button type="button" (click)="confirmDelete(product)" [disabled]="deleting()">
+                  <button class="danger button" type="button" (click)="confirmDelete(product)" [disabled]="deleting()">
                     {{ deleting() ? 'Deleting...' : 'Confirm Delete' }}
                   </button>
                   <button type="button" (click)="selectedProduct = undefined" [disabled]="deleting()">Cancel</button>
