@@ -1,16 +1,60 @@
+<!--
+=====================================================================
+PART 6 and PART 5 - Day 6 (Services) and Day 5 (Routing)   [ACTIVE]
+The navbar and the router-outlet below show all the routed pages.
+
+Day 6 files (src/app/):
+  models/product.model.ts                         the Product interface
+  services/product.service.ts                     ProductService (CRUD, of(), counts)
+  add-product-component/                          Add Product form page
+  products-page-component/                        Products page (uses the service, Delete button)
+  product-details-page-component/                 Details page (getProductById)
+  home-component/                                 Home page (overview banner, featured products)
+
+Day 5 files (src/app/):
+  app-routing-module.ts                           all the routes
+  categories-component/                           Categories page
+  not-found-component/                            404 page
+  (home, products and details pages are shared with Day 6)
+=====================================================================
+-->
 <nav class="navbar">
   <span class="brand">⚡ ElectroShop</span>
   <a routerLink="/" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="active">Home</a>
   <a routerLink="/products" routerLinkActive="active">Products</a>
   <a routerLink="/categories" routerLinkActive="active">Categories</a>
+  <a routerLink="/add-product" routerLinkActive="active">Add Product</a>
 </nav>
 
 <main class="page">
   <router-outlet></router-outlet>
 </main>
 
+
 <!--
-Previous page (Day 3 lab) kept here:
+=====================================================================
+PART 4 - Day 4: Control flow and directives   [commented]
+Files (src/app/):
+  product-list-component/     @for, @if, @else, @switch, ngClass, ngStyle
+  directive-sub/              ngClass, ngStyle, ngModel example
+  product-card/               product cards with @for and @if
+  product-nav-bar/            responsive navbar example
+
+<app-product-list-component></app-product-list-component>
+<app-directive-sub></app-directive-sub>
+<app-product-card></app-product-card>
+<app-product-nav-bar></app-product-nav-bar>
+=====================================================================
+-->
+
+
+<!--
+=====================================================================
+PART 3 - Day 3: Product details and shopping cart (Signals, @Input, @Output)   [commented]
+Files (src/app/):
+  app.ts                                   signals and addToCart(), showLaptop(), showHeadphones()
+  product-details-component/               child that receives the product and sends the cart event
+  shopping-cart-component/                 child that shows the cart
 
 <h1>ELECTROSHOP</h1>
 
@@ -30,8 +74,82 @@ Previous page (Day 3 lab) kept here:
   [productPrice]="cartPrice()"
   [quantity]="cartQuantity()">
 </app-shopping-cart-component>
+=====================================================================
+-->
 
-<app-directive-sub></app-directive-sub>
 
-<app-product-list-component></app-product-list-component>
+<!--
+=====================================================================
+PART 2 - Day 2: Components (header, navbar, footer) and parent/child   [commented]
+Files (src/app/):
+  header-component/           store name, welcome message, slogan
+  navbar-component/           buttons that change selectedPage
+  footer-component/           store info and copyright
+  test-comp/                  parent that sends username to the child
+  beta-comp/                  child that receives username with @Input
+
+<app-navbar-component></app-navbar-component>
+<app-header-component></app-header-component>
+<app-footer-component></app-footer-component>
+<app-test-comp></app-test-comp>
+=====================================================================
+-->
+
+
+<!--
+=====================================================================
+PART 1 - Day 1: Home page with interpolation   [commented]
+Files (src/app/):
+  app.ts                      store properties, featuredProduct, loops and the summary
+  app.html                    this file
+
+<header>
+  <h1>{{storeName}}</h1>
+  <p>{{storeDescription}}</p>
+  <p>{{storeAddress}} | Currency: {{currency}} | Products in store: {{totalProducts}}</p>
+  <h2>{{message}}</h2>
+</header>
+
+<main>
+  <section>
+    <h2>Featured Product</h2>
+    <h3>{{featuredProduct.name}}</h3>
+    <p>{{featuredProduct.description}}</p>
+    <p>
+      <s>${{featuredProduct.price}}</s>
+      <b id="ans">${{finalPrice}}</b>
+      {{discountPercentage}}% Discount
+    </p>
+  </section>
+
+  <section>
+    <h2>Our Products</h2>
+    <p>{{productNames[0]}} : ${{productPrices[0]}}</p>
+    <p>{{productNames[1]}} : ${{productPrices[1]}}</p>
+    <p>{{productNames[2]}} : ${{productPrices[2]}}</p>
+    <p>{{productNames[3]}} : ${{productPrices[3]}}</p>
+  </section>
+
+  <section>
+    <h2>Store Summary</h2>
+    <p>Total Products: {{totalNumberOfProducts}}</p>
+    <p>Highest Price: ${{mostExpensiveProductPrice}}</p>
+    <p>Lowest Price: ${{cheapestProductPrice}}</p>
+    <p>Total Products Value: ${{totalValue}}</p>
+  </section>
+</main>
+=====================================================================
+-->
+
+
+<!--
+=====================================================================
+EARLY PRACTICE - small exercises   [commented]
+Files (src/app/):
+  products/                   click counter, [src], [disabled], ngModel
+  coffee-card/                empty practice component
+
+<app-products></app-products>
+<app-coffee-card></app-coffee-card>
+=====================================================================
 -->

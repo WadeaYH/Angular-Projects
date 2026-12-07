@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { productsData } from '../product-data';
+import { ProductService } from '../services/product.service';
+import { Product } from '../models/product.model';
 
 @Component({
   selector: 'app-products-page-component',
@@ -8,14 +9,31 @@ import { productsData } from '../product-data';
   styleUrl: './products-page-component.css',
   templateUrl: './products-page-component.html',
 })
-export class ProductsPageComponent {
+export class ProductsPageComponent implements OnInit {
 
-  products = productsData;
+  productService = inject(ProductService);
 
-  constructor(private router: Router){}
+  router = inject(Router);
+
+  products = signal<Product[]>([]);
+
+  ngOnInit(){
+    this.loadProducts();
+  }
+
+  loadProducts(){
+    this.productService.getProductsObservable().subscribe(data => {
+      this.products.set(data);
+    });
+  }
 
   viewDetails(id: number){
     this.router.navigate(['/products', id]);
+  }
+
+  deleteProduct(id: number){
+    this.productService.deleteProduct(id);
+    this.loadProducts();
   }
 
 }

@@ -1,0 +1,12 @@
+<h2>Services Page</h2>
+<p>This component gets the products from ProductService. It does not store the list itself.</p>
+
+<ul>
+  @for(item of products; track item.id){
+    <li>{{item.name}} - {{item.price}} JD</li>
+  }
+</ul>
+
+<app-service-count></app-service-count>
+
+<app-cart-add></app-cart-add>

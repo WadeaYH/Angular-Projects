@@ -1,8 +1,12 @@
 <h2>Our Products</h2>
 
+@if(products().length == 0){
+  <p>There are no products.</p>
+}
+
 <div class="products">
 
-  @for(item of products; track item.id){
+  @for(item of products(); track item.id){
     <div class="product">
       <img [src]="item.image" width="150" height="150" />
       <h3>{{item.name}}</h3>
@@ -21,6 +25,7 @@
       }
 
       <button (click)="viewDetails(item.id)">View Details</button>
+      <button class="delete" (click)="deleteProduct(item.id)">Delete</button>
     </div>
   }
 

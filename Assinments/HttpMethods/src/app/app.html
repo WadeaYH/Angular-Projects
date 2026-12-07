@@ -1,0 +1,52 @@
+<h1>Simple HTTP Examples</h1>
+<p class="hint">GET = read · POST = add · PUT = replace · PATCH = update part · DELETE = remove</p>
+
+<button class="get" type="button" (click)="getProducts()">GET Products</button>
+
+<div class="card">
+  <h2>Add a product (POST)</h2>
+  <form #productForm="ngForm" (ngSubmit)="addProduct()">
+    <label>Name <input name="name" [(ngModel)]="name" required></label>
+    <label>Price <input name="price" type="number" [(ngModel)]="price" min="0" required></label>
+    <button class="post" type="submit" [disabled]="productForm.invalid">POST Add</button>
+  </form>
+</div>
+
+@if (editId() != '') {
+  <div class="card">
+    <h2>Edit product (PUT)</h2>
+    <label>Name <input [(ngModel)]="editName"></label>
+    <label>Price <input type="number" [(ngModel)]="editPrice"></label>
+    <label>In stock <input type="checkbox" [(ngModel)]="editInStock"></label>
+    <div>
+      <button class="put" type="button" (click)="replaceProduct()">PUT Save</button>
+      <button class="cancel" type="button" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </div>
+}
+
+<h2>Products</h2>
+<p class="hint">PUT sends all fields from the edit form. PATCH sends only the stock field (it only works with the local json-server, not MockAPI).</p>
+
+<ul>
+  @for (product of products(); track product.id) {
+    <li class="card">
+      <div class="info">
+        <strong>{{ product.name }}</strong>
+        <span>{{ product.price }} JOD</span>
+        @if (product.inStock) {
+          <span class="badge in">In stock</span>
+        } @else {
+          <span class="badge out">Out of stock</span>
+        }
+      </div>
+      <div class="actions">
+        <button class="put" type="button" (click)="startEdit(product)">PUT: Edit</button>
+        <button class="patch" type="button" (click)="changeStock(product)">PATCH: stock</button>
+        <button class="delete" type="button" (click)="deleteProduct(product.id)">DELETE</button>
+      </div>
+    </li>
+  } @empty {
+    <li class="card">No products loaded.</li>
+  }
+</ul>

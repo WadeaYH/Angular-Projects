@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ProductItem, productsData } from '../product-data';
+import { ProductService } from '../services/product.service';
+import { Product } from '../models/product.model';
 
 @Component({
   selector: 'app-product-details-page-component',
@@ -10,21 +11,17 @@ import { ProductItem, productsData } from '../product-data';
 })
 export class ProductDetailsPageComponent {
 
+  productService = inject(ProductService);
+
+  route = inject(ActivatedRoute);
+
   id: number = 0;
 
-  found: boolean = false;
+  product: Product | undefined;
 
-  product: ProductItem = {id: 0, name: "", price: 0, category: "", isAvailable: false, discount: 0, image: ""};
-
-  constructor(private route: ActivatedRoute){
+  constructor(){
     this.id = Number(this.route.snapshot.paramMap.get('id'));
-
-    for(let i = 0; i < productsData.length; i++){
-      if(productsData[i].id == this.id){
-        this.product = productsData[i];
-        this.found = true;
-      }
-    }
+    this.product = this.productService.getProductById(this.id);
   }
 
 }

@@ -1,3 +1,8 @@
+<div class="overview">
+  <h3>ELECTROSHOP OVERVIEW</h3>
+  <p>{{total()}} Total Products | {{available()}} Available Products</p>
+</div>
+
 <div class="hero">
   <div class="logo">⚡</div>
   <h1>{{storeName}}</h1>
@@ -7,6 +12,20 @@
   <div class="links">
     <button routerLink="/products">Shop Products</button>
     <button routerLink="/categories">Browse Categories</button>
+  </div>
+</div>
+
+<div class="featured">
+  <h2>Featured Products</h2>
+
+  <div class="featured-list">
+    @for(item of featured(); track item.id){
+      <div class="featured-item">
+        <h3>{{item.name}}</h3>
+        <p>{{item.price}} JD</p>
+        <a [routerLink]="['/products', item.id]">View Details</a>
+      </div>
+    }
   </div>
 </div>
 

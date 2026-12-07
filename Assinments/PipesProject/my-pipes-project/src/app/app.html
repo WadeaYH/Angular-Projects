@@ -1,0 +1,83 @@
+﻿<h1>Angular Pipes</h1>
+
+<section>
+  <h2>What is a Pipe?</h2>
+  <p>A pipe takes a value, changes how it looks, and shows it. It uses the | sign.</p>
+  <p ngNonBindable>{{ value | pipeName }}</p>
+  <p>The original value in the .ts file does not change. Only the display changes.</p>
+</section>
+
+<section>
+  <h2>Why do we use Pipes?</h2>
+  <p>To format data in the HTML without writing extra code in the .ts file.</p>
+  <p>Without a pipe: {{ name }}</p>
+  <p>With a pipe: {{ name | titlecase }}</p>
+</section>
+
+<section>
+  <h2>1. UpperCasePipe</h2>
+  <p ngNonBindable>Code: {{ name | uppercase }}</p>
+  <p>Before: {{ name }}</p>
+  <p>After: {{ name | uppercase }}</p>
+</section>
+
+<section>
+  <h2>2. LowerCasePipe</h2>
+  <p ngNonBindable>Code: {{ city | lowercase }}</p>
+  <p>Before: {{ city }}</p>
+  <p>After: {{ city | lowercase }}</p>
+</section>
+
+<section>
+  <h2>3. TitleCasePipe</h2>
+  <p ngNonBindable>Code: {{ name | titlecase }}</p>
+  <p>Before: {{ name }}</p>
+  <p>After: {{ name | titlecase }}</p>
+</section>
+
+<section>
+  <h2>4. CurrencyPipe</h2>
+  <p ngNonBindable>Code: {{ price | currency }}</p>
+  <p>Before: {{ price }}</p>
+  <p>Dollar: {{ price | currency }}</p>
+  <p>Euro: {{ price | currency:'EUR' }}</p>
+  <p>Egyptian Pound: {{ price | currency:'EGP' }}</p>
+</section>
+
+<section>
+  <h2>5. DecimalPipe</h2>
+  <p ngNonBindable>Code: {{ rating | number:'1.2-2' }}</p>
+  <p>Before: {{ rating }}</p>
+  <p>2 digits after the point: {{ rating | number:'1.2-2' }}</p>
+  <p>1 digit after the point: {{ rating | number:'1.1-1' }}</p>
+  <p>Big number with commas: {{ 1234567.891 | number }}</p>
+</section>
+
+<section>
+  <h2>6. PercentPipe</h2>
+  <p ngNonBindable>Code: {{ discount | percent }}</p>
+  <p>Before: {{ discount }}</p>
+  <p>After: {{ discount | percent }}</p>
+  <p>0.456 with 1 digit: {{ 0.456 | percent:'1.1-1' }}</p>
+</section>
+
+<section>
+  <h2>7. SlicePipe</h2>
+  <p ngNonBindable>Code: {{ text | slice:0:7 }}</p>
+  <p>Text: {{ text }}</p>
+  <p>First 7 letters: {{ text | slice:0:7 }}</p>
+  <p>From letter 8 to the end: {{ text | slice:8 }}</p>
+  <p>Array: {{ products }}</p>
+  <p>First 3 products:</p>
+  <ul>
+    @for (item of products | slice:0:3; track item) {
+      <li>{{ item }}</li>
+    }
+  </ul>
+</section>
+
+<section>
+  <h2>Using 2 pipes together</h2>
+  <p ngNonBindable>Code: {{ name | titlecase | slice:0:5 }}</p>
+  <p>{{ name | titlecase | slice:0:5 }}</p>
+</section>

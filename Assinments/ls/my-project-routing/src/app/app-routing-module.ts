@@ -8,6 +8,8 @@ import { Products } from './products/products';
 import { ProductDetails } from './product-details/product-details';
 import { Login } from './login/login';
 import { NotFound } from './not-found/not-found';
+import { ServiceList } from './service-list/service-list';
+import { ObservableDemo } from './observable-demo/observable-demo';
 
 const routes: Routes = [
   { path: '',
@@ -35,7 +37,15 @@ const routes: Routes = [
     component: Login 
   },
 
-  { path: '**', 
+  { path: 'services',
+    component: ServiceList
+  },
+
+  { path: 'observable',
+    component: ObservableDemo
+  },
+
+  { path: '**',
     component: NotFound 
   },
   

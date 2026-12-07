@@ -11,7 +11,7 @@ export interface Category{
   styleUrl: './categories-component.css',
   templateUrl: './categories-component.html',
 })
-export class CategoriesComponent implements OnInit {
+export class CategoriesComponent {
 
   isLoading = signal(true);
 

@@ -30,3 +30,34 @@
   border-radius: 8px;
   color: black;
 }
+
+.overview {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  text-align: center;
+  background-color: #111827;
+  color: white;
+  border-radius: 8px;
+}
+
+.featured {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: white;
+  color: black;
+  border-radius: 8px;
+}
+
+.featured-list {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.featured-item {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1rem;
+  width: 180px;
+  text-align: center;
+}

@@ -21,6 +21,7 @@ import { ProductsPageComponent } from './products-page-component/products-page-c
 import { CategoriesComponent } from './categories-component/categories-component';
 import { ProductDetailsPageComponent } from './product-details-page-component/product-details-page-component';
 import { NotFoundComponent } from './not-found-component/not-found-component';
+import { AddProductComponent } from './add-product-component/add-product-component';
 
 @NgModule({
   declarations: [
@@ -41,6 +42,7 @@ import { NotFoundComponent } from './not-found-component/not-found-component';
     CategoriesComponent,
     ProductDetailsPageComponent,
     NotFoundComponent,
+    AddProductComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, CoffeeCard, Products, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],

@@ -1,0 +1,30 @@
+<h2>Add Product</h2>
+
+<div class="form">
+
+  <p>Product Name: <input type="text" [(ngModel)]="name"></p>
+
+  <p>Description: <textarea [(ngModel)]="description"></textarea></p>
+
+  <p>Price: <input type="number" [(ngModel)]="price"></p>
+
+  <p>Category:
+    <select [(ngModel)]="category">
+      <option>Electronics</option>
+      <option>Accessories</option>
+    </select>
+  </p>
+
+  <p>Image URL: <input type="text" [(ngModel)]="image"></p>
+
+  <p>Available: <input type="checkbox" [(ngModel)]="isAvailable"></p>
+
+  <p>Discount (%): <input type="number" [(ngModel)]="discount"></p>
+
+  @if(errorMessage() != ""){
+    <p class="error">{{errorMessage()}}</p>
+  }
+
+  <button (click)="addProduct()">Add Product</button>
+
+</div>

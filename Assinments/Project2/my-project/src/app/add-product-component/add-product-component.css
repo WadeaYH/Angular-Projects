@@ -1,0 +1,26 @@
+.form {
+  background-color: white;
+  color: black;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1rem;
+  max-width: 420px;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 0.4rem;
+  box-sizing: border-box;
+}
+
+.error {
+  color: red;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+}

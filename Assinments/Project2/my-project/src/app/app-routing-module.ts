@@ -5,6 +5,7 @@ import { ProductsPageComponent } from './products-page-component/products-page-c
 import { CategoriesComponent } from './categories-component/categories-component';
 import { ProductDetailsPageComponent } from './product-details-page-component/product-details-page-component';
 import { NotFoundComponent } from './not-found-component/not-found-component';
+import { AddProductComponent } from './add-product-component/add-product-component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -12,6 +13,7 @@ const routes: Routes = [
   { path: 'products', component: ProductsPageComponent },
   { path: 'categories', component: CategoriesComponent },
   { path: 'products/:id', component: ProductDetailsPageComponent },
+  { path: 'add-product', component: AddProductComponent },
   { path: '**', component: NotFoundComponent },
 ];
 
